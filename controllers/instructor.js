@@ -6,3 +6,62 @@
     - updateInstructor - Update an instructor
     - deleteInstructor - Delete an instructor
 */
+
+const Instructor = require("../models/instructor");
+
+const getInstructors = async (req, res) => {
+    try {
+        const instructors = await Instructor.find();
+        res.json(instructors);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+};
+
+const getInstructor = async (req, res) => {
+    try {
+        const instructor = await Instructor.findById(
+            req.params.id
+        );
+        if (!instructor) return res.status(404).json({ message: "Instructor not found" });
+        res.json(instructor);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+};
+
+const AddNewInstructor = async (req, res) => {
+    try {
+        const instructor = new Instructor(req.body);
+        const saved = await instructor.save();
+        res.status(201).json(saved);
+    } catch (err) {
+        res.status(400).json({ message: err.message });
+    }
+};
+
+const updateInstructor = async (req, res) => {
+    try {
+        const updated = await Instructor.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            { new: true, runValidators: true }
+        );
+        if (!updated) return res.status(404).json({ message: "Instructor not found "});
+        res.json(updated);
+    } catch (err) {
+        res.status(400).json({ message: err.message });
+    }
+};
+
+const deleteInstructor = async (req, res) => {
+    try {
+        const deleted = await Instructor.findByIdAndDelete(req.params.id);
+        if (!deleted) return res.status(404).json({ message: "Instructor not found "});
+        res.json({ message: "Instructor deleted successfully "});
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+};
+
+module.exports = { getInstructors , getInstructor, AddNewInstructor, updateInstructor, deleteInstructor };

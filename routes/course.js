@@ -6,3 +6,22 @@
     - `PUT /courses/:id`: Update a course
     - `DELETE /courses/:id`: Delete a course
 */
+
+const express = require("express");
+const router = express.Router();
+
+const {
+    getCourses,
+    getCourse,
+    AddNewCourse,
+    updateCourse,
+    deleteCourse,
+} = require("../controllers/course");
+
+router.get("/", getCourses);
+router.get("/:id", getCourse);
+router.post("/", AddNewCourse);
+router.put("/:id", updateCourse);
+router.delete("/:id", deleteCourse);
+
+module.exports = router;

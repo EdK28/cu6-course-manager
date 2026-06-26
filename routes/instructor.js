@@ -6,3 +6,22 @@
     - `PUT /instructors/:id`: Update an instructor
     - `DELETE /instructors/:id`: Delete an instructor
 */
+
+const express = require("express");
+const router = express.Router();
+
+const {
+    getInstructors,
+    getInstructor,
+    AddNewInstructor,
+    updateInstructor,
+    deleteInstructor,
+} = require("../controllers/instructor");
+
+router.get("/", getInstructors);
+router.get("/:id", getInstructor);
+router.post("/", AddNewInstructor);
+router.put("/:id", updateInstructor);
+router.delete("/:id", deleteInstructor);
+
+module.exports = router;
